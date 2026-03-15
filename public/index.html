@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FortuneCook AI ✨ 운명을 요리하다</title>
+  <meta name="description" content="AI가 당신의 운명을 읽어드립니다. 타로, 사주, MBTI, 꿈해몽 모두 한 곳에서." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 배경 파티클 -->
+  <div class="particles" id="particles"></div>
+
+  <!-- 헤더 -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo" id="logo">
+        <span class="logo-icon">🔮</span>
+        <span class="logo-text">FortuneCook <span class="logo-ai">AI</span></span>
+      </div>
+      <nav class="nav">
+        <button class="nav-btn active" data-tab="tarot">🃏 타로</button>
+        <button class="nav-btn" data-tab="saju">☯️ 사주</button>
+        <button class="nav-btn" data-tab="mbti">🧬 MBTI</button>
+        <button class="nav-btn" data-tab="dream">🌙 꿈해몽</button>
+        <button class="nav-btn" data-tab="compatibility">💕 궁합</button>
+        <button class="nav-btn" data-tab="pastlife">🌀 전생</button>
+        <button class="nav-btn" data-tab="tojung">📜 토정비결</button>
+        <button class="nav-btn" data-tab="innerself">🎭 겉과속</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 히어로 섹션 -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">
+        <span class="gradient-text">운명을 요리하다</span>
+      </h1>
+      <p class="hero-subtitle">AI가 당신의 별자리, 사주, 꿈을 읽어 드립니다</p>
+      <div class="hero-stars">✦ ✧ ✦ ✧ ✦</div>
+    </div>
+  </section>
+
+  <!-- 메인 컨텐츠 -->
+  <main class="main">
+
+    <!-- ========== 타로 탭 ========== -->
+    <section class="tab-section active" id="tab-tarot">
+      <div class="section-header">
+        <h2 class="section-title">🃏 타로 카드 점</h2>
+        <p class="section-desc">78장의 타로 카드가 당신의 운명을 속삭입니다</p>
+      </div>
+
+      <div class="form-card">
+        <div class="form-group">
+          <label class="form-label">생년월일</label>
+          <div class="birth-row">
+            <input
+              type="number"
+              id="tarot-birth-year"
+              class="form-input birth-year"
+              placeholder="1990"
+              min="1920" max="2026"
+            />
+            <select id="tarot-birth-month" class="form-select birth-month">
+              <option value="">월</option>
+              <option value="1">1월</option><option value="2">2월</option>
+              <option value="3">3월</option><option value="4">4월</option>
+              <option value="5">5월</option><option value="6">6월</option>
+              <option value="7">7월</option><option value="8">8월</option>
+              <option value="9">9월</option><option value="10">10월</option>
+              <option value="11">11월</option><option value="12">12월</option>
+            </select>
+            <select id="tarot-birth-day" class="form-select birth-day">
+              <option value="">일</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">스프레드 방식</label>
+            <select id="tarot-spread" class="form-select">
+              <option value="three">쓰리카드 (과거·현재·미래)</option>
+              <option value="one">원카드 (지금 이 순간)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">질문을 입력하세요</label>
+          <input type="text" id="tarot-question" class="form-input" placeholder="예: 올해 내 연애운은 어떤가요?" maxlength="100" />
+        </div>
+        <button class="btn-primary" id="tarot-btn">
+          <span class="btn-icon">🔮</span> 카드 뽑기
+        </button>
+      </div>
+
+      <!-- 타로 결과 -->
+      <div class="result-area" id="tarot-result" style="display:none;">
+        <div class="cards-container" id="tarot-cards"></div>
+        <div class="overall-card" id="tarot-overall"></div>
+      </div>
+    </section>
+
+    <!-- ========== 사주 탭 ========== -->
+    <section class="tab-section" id="tab-saju">
+      <div class="section-header">
+        <h2 class="section-title">☯️ 사주팔자</h2>
+        <p class="section-desc">천간지지와 오행으로 풀어보는 나의 운명</p>
+      </div>
+
+      <div class="form-card">
+        <div class="form-group">
+          <label class="form-label">생년월일</label>
+          <div class="birth-row">
+            <input
+              type="number"
+              id="saju-year"
+              class="form-input birth-year"
+              placeholder="1990"
+              min="1920" max="2026"
+            />
+            <select id="saju-month" class="form-select birth-month">
+              <option value="">월</option>
+              <option value="1">1월</option><option value="2">2월</option>
+              <option value="3">3월</option><option value="4">4월</option>
+              <option value="5">5월</option><option value="6">6월</option>
+              <option value="7">7월</option><option value="8">8월</option>
+              <option value="9">9월</option><option value="10">10월</option>
+              <option value="11">11월</option><option value="12">12월</option>
+            </select>
+            <select id="saju-day" class="form-select birth-day">
+              <option value="">일</option>
+              <option value="1">1일</option><option value="2">2일</option>
+              <option value="3">3일</option><option value="4">4일</option>
+              <option value="5">5일</option><option value="6">6일</option>
+              <option value="7">7일</option><option value="8">8일</option>
+              <option value="9">9일</option><option value="10">10일</option>
+              <option value="11">11일</option><option value="12">12일</option>
+              <option value="13">13일</option><option value="14">14일</option>
+              <option value="15">15일</option><option value="16">16일</option>
+              <option value="17">17일</option><option value="18">18일</option>
+              <option value="19">19일</option><option value="20">20일</option>
+              <option value="21">21일</option><option value="22">22일</option>
+              <option value="23">23일</option><option value="24">24일</option>
+              <option value="25">25일</option><option value="26">26일</option>
+              <option value="27">27일</option><option value="28">28일</option>
+              <option value="29">29일</option><option value="30">30일</option>
+              <option value="31">31일</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">태어난 시 (선택)</label>
+          <select id="saju-hour" class="form-select">
+            <option value="-1">모름</option>
+            <option value="0">자시 (23-01)</option>
+            <option value="2">축시 (01-03)</option>
+            <option value="4">인시 (03-05)</option>
+            <option value="6">묘시 (05-07)</option>
+            <option value="8">진시 (07-09)</option>
+            <option value="10">사시 (09-11)</option>
+            <option value="12">오시 (11-13)</option>
+            <option value="14">미시 (13-15)</option>
+            <option value="16">신시 (15-17)</option>
+            <option value="18">유시 (17-19)</option>
+            <option value="20">술시 (19-21)</option>
+            <option value="22">해시 (21-23)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">성별</label>
+          <div class="radio-group">
+            <label class="radio-label">
+              <input type="radio" name="saju-gender" value="M" checked /> 남성
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="saju-gender" value="F" /> 여성
+            </label>
+          </div>
+        </div>
+        <button class="btn-primary" id="saju-btn">
+          <span class="btn-icon">☯️</span> 사주 보기
+        </button>
+      </div>
+
+      <!-- 사주 결과 -->
+      <div class="result-area" id="saju-result" style="display:none;">
+        <div id="saju-elements-chart"></div>
+        <div id="saju-fortune-cards"></div>
+        <div id="saju-lucky-items"></div>
+      </div>
+    </section>
+
+    <!-- ========== MBTI 탭 ========== -->
+    <section class="tab-section" id="tab-mbti">
+      <div class="section-header">
+        <h2 class="section-title">🧬 MBTI 분석</h2>
+        <p class="section-desc">성격 유형으로 알아보는 나 그리고 우리의 궁합</p>
+      </div>
+
+      <div class="form-card">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">내 MBTI</label>
+            <select id="mbti-mine" class="form-select">
+              <option value="">선택하세요</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">상대방 MBTI (선택)</label>
+            <select id="mbti-partner" class="form-select">
+              <option value="">선택 안 함</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-primary" id="mbti-btn">
+          <span class="btn-icon">🧬</span> 분석하기
+        </button>
+      </div>
+
+      <!-- MBTI 결과 -->
+      <div class="result-area" id="mbti-result" style="display:none;">
+        <div id="mbti-analysis-card"></div>
+        <div id="mbti-compatibility-card"></div>
+      </div>
+    </section>
+
+    <!-- ========== 꿈해몽 탭 ========== -->
+    <section class="tab-section" id="tab-dream">
+      <div class="section-header">
+        <h2 class="section-title">🌙 꿈해몽</h2>
+        <p class="section-desc">무의식이 전하는 메시지를 AI가 해석합니다</p>
+      </div>
+
+      <div class="form-card">
+        <div class="form-group">
+          <label class="form-label">꿈 내용을 자세히 적어주세요</label>
+          <textarea id="dream-text" class="form-textarea" placeholder="예: 하늘을 날아다니다가 갑자기 떨어지는 꿈을 꿨는데, 아래에는 바다가 펼쳐져 있었고..." rows="5" maxlength="1000"></textarea>
+          <div class="char-count"><span id="dream-count">0</span>/1000</div>
+        </div>
+        <button class="btn-primary" id="dream-btn">
+          <span class="btn-icon">🌙</span> 해몽하기
+        </button>
+      </div>
+
+      <!-- 꿈해몽 결과 -->
+      <div class="result-area" id="dream-result" style="display:none;">
+        <div id="dream-symbols"></div>
+        <div id="dream-interpretation"></div>
+        <div id="dream-advice"></div>
+      </div>
+    </section>
+
+
+    <!-- ========== 궁합 탭 ========== -->
+    <section class="tab-section" id="tab-compatibility">
+      <div class="section-header">
+        <h2 class="section-title">💕 사주 궁합</h2>
+        <p class="section-desc">두 사람의 사주로 알아보는 오행 궁합</p>
+      </div>
+
+      <div class="form-card">
+        <div class="compat-persons">
+          <div>
+            <div class="compat-person-label">나</div>
+            <div class="form-group">
+              <label class="form-label">생년월일</label>
+              <div class="birth-row">
+                <input type="number" id="compat-p1-year" class="form-input birth-year" placeholder="1990" min="1920" max="2026" />
+                <select id="compat-p1-month" class="form-select birth-month">
+                  <option value="">월</option>
+                  <option value="1">1월</option><option value="2">2월</option>
+                  <option value="3">3월</option><option value="4">4월</option>
+                  <option value="5">5월</option><option value="6">6월</option>
+                  <option value="7">7월</option><option value="8">8월</option>
+                  <option value="9">9월</option><option value="10">10월</option>
+                  <option value="11">11월</option><option value="12">12월</option>
+                </select>
+                <select id="compat-p1-day" class="form-select birth-day">
+                  <option value="">일</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">태어난 시 (선택)</label>
+              <select id="compat-p1-hour" class="form-select">
+                <option value="-1">모름</option>
+                <option value="0">자시 (23-01)</option>
+                <option value="2">축시 (01-03)</option>
+                <option value="4">인시 (03-05)</option>
+                <option value="6">묘시 (05-07)</option>
+                <option value="8">진시 (07-09)</option>
+                <option value="10">사시 (09-11)</option>
+                <option value="12">오시 (11-13)</option>
+                <option value="14">미시 (13-15)</option>
+                <option value="16">신시 (15-17)</option>
+                <option value="18">유시 (17-19)</option>
+                <option value="20">술시 (19-21)</option>
+                <option value="22">해시 (21-23)</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label">성별</label>
+              <select id="compat-p1-gender" class="form-select">
+                <option value="M">남성</option>
+                <option value="F">여성</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <div class="compat-person-label">상대방</div>
+            <div class="form-group">
+              <label class="form-label">생년월일</label>
+              <div class="birth-row">
+                <input type="number" id="compat-p2-year" class="form-input birth-year" placeholder="1990" min="1920" max="2026" />
+                <select id="compat-p2-month" class="form-select birth-month">
+                  <option value="">월</option>
+                  <option value="1">1월</option><option value="2">2월</option>
+                  <option value="3">3월</option><option value="4">4월</option>
+                  <option value="5">5월</option><option value="6">6월</option>
+                  <option value="7">7월</option><option value="8">8월</option>
+                  <option value="9">9월</option><option value="10">10월</option>
+                  <option value="11">11월</option><option value="12">12월</option>
+                </select>
+                <select id="compat-p2-day" class="form-select birth-day">
+                  <option value="">일</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">태어난 시 (선택)</label>
+              <select id="compat-p2-hour" class="form-select">
+                <option value="-1">모름</option>
+                <option value="0">자시 (23-01)</option>
+                <option value="2">축시 (01-03)</option>
+                <option value="4">인시 (03-05)</option>
+                <option value="6">묘시 (05-07)</option>
+                <option value="8">진시 (07-09)</option>
+                <option value="10">사시 (09-11)</option>
+                <option value="12">오시 (11-13)</option>
+                <option value="14">미시 (13-15)</option>
+                <option value="16">신시 (15-17)</option>
+                <option value="18">유시 (17-19)</option>
+                <option value="20">술시 (19-21)</option>
+                <option value="22">해시 (21-23)</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label">성별</label>
+              <select id="compat-p2-gender" class="form-select">
+                <option value="M">남성</option>
+                <option value="F" selected>여성</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <button class="btn-primary" id="compat-btn">
+          <span class="btn-icon">💕</span> 궁합 보기
+        </button>
+      </div>
+
+      <div class="result-area" id="compat-result" style="display:none;">
+        <div class="overall-card" style="margin-bottom:20px;">
+          <div class="compatibility-header">
+            <div>
+              <div class="overall-title">💕 사주 궁합 분석</div>
+              <div id="compat-grade-badge" class="compat-grade-badge"></div>
+            </div>
+            <div class="compat-score-ring-lg">
+              <svg viewBox="0 0 120 120">
+                <defs>
+                  <linearGradient id="compat-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#FF2D78"/>
+                    <stop offset="100%" stop-color="#A855F7"/>
+                  </linearGradient>
+                </defs>
+                <circle class="ring-bg" cx="60" cy="60" r="50"/>
+                <circle class="ring-fill" id="compat-ring-fill" cx="60" cy="60" r="50"
+                  stroke-dasharray="314" stroke-dashoffset="314"/>
+              </svg>
+              <div class="compat-score-text">
+                <div class="compat-score-num" id="compat-score-num">0</div>
+                <div class="compat-score-label">점</div>
+              </div>
+            </div>
+          </div>
+          <div class="overall-text" id="compat-summary"></div>
+        </div>
+        <div class="compat-details-grid" id="compat-details"></div>
+        <div class="overall-card" style="margin-top:20px;" id="compat-advice-card"></div>
+      </div>
+    </section>
+
+    <!-- ========== 전생 탭 ========== -->
+    <section class="tab-section" id="tab-pastlife">
+      <div class="section-header">
+        <h2 class="section-title">🌀 전생 리딩</h2>
+        <p class="section-desc">사주로 읽는 나의 전생 이야기</p>
+      </div>
+
+      <div class="form-card">
+        <div class="form-group">
+          <label class="form-label">생년월일</label>
+          <div class="birth-row">
+            <input type="number" id="pastlife-year" class="form-input birth-year" placeholder="1990" min="1920" max="2026" />
+            <select id="pastlife-month" class="form-select birth-month">
+              <option value="">월</option>
+              <option value="1">1월</option><option value="2">2월</option>
+              <option value="3">3월</option><option value="4">4월</option>
+              <option value="5">5월</option><option value="6">6월</option>
+              <option value="7">7월</option><option value="8">8월</option>
+              <option value="9">9월</option><option value="10">10월</option>
+              <option value="11">11월</option><option value="12">12월</option>
+            </select>
+            <select id="pastlife-day" class="form-select birth-day">
+              <option value="">일</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">성별</label>
+          <div class="radio-group">
+            <label class="radio-label">
+              <input type="radio" name="pastlife-gender" value="M" checked /> 남성
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="pastlife-gender" value="F" /> 여성
+            </label>
+          </div>
+        </div>
+        <button class="btn-primary" id="pastlife-btn">
+          <span class="btn-icon">🌀</span> 전생 보기
+        </button>
+      </div>
+
+      <div class="result-area" id="pastlife-result" style="display:none;">
+        <div class="pastlife-header" id="pastlife-header"></div>
+        <div class="overall-card" style="margin-bottom:20px;">
+          <div class="overall-title">📖 전생 이야기</div>
+          <div class="overall-text" id="pastlife-story-text"></div>
+        </div>
+        <div class="pastlife-grid" id="pastlife-grid"></div>
+      </div>
+    </section>
+
+    <!-- ========== 토정비결 탭 ========== -->
+    <section class="tab-section" id="tab-tojung">
+      <div class="section-header">
+        <h2 class="section-title">📜 토정비결</h2>
+        <p class="section-desc">2026년 월별 운세를 전통 방식으로</p>
+      </div>
+
+      <div class="form-card">
+        <div class="form-group">
+          <label class="form-label">생년월일</label>
+          <div class="birth-row">
+            <input type="number" id="tojung-year" class="form-input birth-year" placeholder="1990" min="1920" max="2026" />
+            <select id="tojung-month" class="form-select birth-month">
+              <option value="">월</option>
+              <option value="1">1월</option><option value="2">2월</option>
+              <option value="3">3월</option><option value="4">4월</option>
+              <option value="5">5월</option><option value="6">6월</option>
+              <option value="7">7월</option><option value="8">8월</option>
+              <option value="9">9월</option><option value="10">10월</option>
+              <option value="11">11월</option><option value="12">12월</option>
+            </select>
+            <select id="tojung-day" class="form-select birth-day">
+              <option value="">일</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">성별</label>
+          <div class="radio-group">
+            <label class="radio-label">
+              <input type="radio" name="tojung-gender" value="M" checked /> 남성
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="tojung-gender" value="F" /> 여성
+            </label>
+          </div>
+        </div>
+        <button class="btn-primary" id="tojung-btn">
+          <span class="btn-icon">📜</span> 토정비결 보기
+        </button>
+      </div>
+
+      <div class="result-area" id="tojung-result" style="display:none;">
+        <div class="overall-card" style="margin-bottom:20px;" id="tojung-year-card"></div>
+        <div class="tojung-monthly-grid" id="tojung-monthly"></div>
+        <div class="overall-card" style="margin-top:20px;" id="tojung-advice-card"></div>
+      </div>
+    </section>
+
+    <!-- ========== 겉과속 탭 ========== -->
+    <section class="tab-section" id="tab-innerself">
+      <div class="section-header">
+        <h2 class="section-title">🎭 겉과 속</h2>
+        <p class="section-desc">10가지 질문으로 알아보는 나의 두 얼굴</p>
+      </div>
+
+      <div class="form-card" id="innerself-quiz-card">
+        <div class="innerself-progress">
+          <div class="innerself-progress-fill" id="innerself-progress-bar" style="width:0%"></div>
+        </div>
+        <div class="quiz-counter" id="innerself-counter">1 / 10</div>
+        <div class="quiz-container" id="innerself-quiz"></div>
+      </div>
+
+      <div class="result-area" id="innerself-result" style="display:none;">
+        <div class="innerself-compare" id="innerself-compare"></div>
+        <div id="innerself-analysis-cards"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 로딩 오버레이 -->
+  <div class="loading-overlay" id="loading-overlay">
+    <div class="loading-content">
+      <div class="loading-spinner"></div>
+      <p class="loading-text" id="loading-text">✨ 운명을 읽고 있습니다...</p>
+    </div>
+  </div>
+
+  <!-- 푸터 -->
+  <footer class="footer">
+    <p>🔮 FortuneCook AI · AI가 제공하는 운세는 참고용이며, 모든 결정은 본인이 내립니다</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

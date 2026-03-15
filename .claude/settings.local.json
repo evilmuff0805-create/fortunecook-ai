@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd /d/App/fortunecook-ai && npm install 2>&1)",
+      "Bash(cd:*)",
+      "Bash(node:*)"
+    ]
+  }
+}
